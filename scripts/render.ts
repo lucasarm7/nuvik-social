@@ -1,5 +1,6 @@
-// Convierte los diseños de diseno/*.dc.html en imágenes JPEG 1080x1080 en posts/img/.
-// Uso: node scripts/render.ts
+// Convierte diseños .dc.html en imágenes JPEG (el tamaño sale del $preview de cada diseño).
+// Uso: node scripts/render.ts                         → diseno/ a posts/img/
+//      node scripts/render.ts diseno/historias historias
 // Requiere Google Chrome instalado (usa su modo headless) y la herramienta `sips` de macOS.
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -11,8 +12,8 @@ const CHROME =
   process.env.CHROME_PATH ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 const root = join(import.meta.dirname, '..');
-const srcDir = join(root, 'diseno');
-const outDir = join(root, 'posts', 'img');
+const srcDir = join(root, process.argv[2] ?? 'diseno');
+const outDir = join(root, process.argv[3] ?? join('posts', 'img'));
 const work = join(tmpdir(), `nuvik-render-${process.pid}`);
 mkdirSync(outDir, { recursive: true });
 mkdirSync(work, { recursive: true });
@@ -39,12 +40,15 @@ for (const file of files) {
   const html = join(work, `${name}.html`);
   const png = join(work, `${name}.png`);
   const jpg = join(outDir, `${name}.jpg`);
-  writeFileSync(html, toPlainHtml(readFileSync(join(srcDir, file), 'utf8')));
+  const dc = readFileSync(join(srcDir, file), 'utf8');
+  const size = dc.match(/"\$preview":\{"width":(\d+),"height":(\d+)\}/);
+  const [w, h] = size ? [size[1], size[2]] : ['1080', '1080'];
+  writeFileSync(html, toPlainHtml(dc));
   execFileSync(CHROME, [
     '--headless=new',
     '--hide-scrollbars',
     '--force-device-scale-factor=1',
-    '--window-size=1080,1080',
+    `--window-size=${w},${h}`,
     '--virtual-time-budget=5000', // da tiempo a que carguen las fuentes de Google
     `--screenshot=${png}`,
     `file://${html}`,
@@ -53,7 +57,7 @@ for (const file of files) {
   execFileSync('sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', '92', png, '--out', jpg], {
     stdio: 'ignore',
   });
-  console.log(`✔ ${file} → posts/img/${name}.jpg`);
+  console.log(`✔ ${file} → ${jpg.slice(root.length + 1)} (${w}×${h})`);
 }
 
 rmSync(work, { recursive: true, force: true });

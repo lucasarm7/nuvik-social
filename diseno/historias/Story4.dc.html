@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Historia 4 · Servicios</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+p,h1{margin:0}
+</style>
+</helmet>
+<div style="width: 1080px; height: 1920px; box-sizing: border-box; padding: 260px 96px 360px; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; color: #0E1726; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 28px">
+<p style="font-size: 34px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: #4A5668">Lo que hacemos</p>
+<h1 style="font-family: 'Space Grotesk', sans-serif; font-size: 120px; font-weight: 600; letter-spacing: -0.045em; line-height: 1">Software que ordena tu negocio.</h1>
+</div>
+<div style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; align-items: center; gap: 36px; padding: 44px; border-radius: 32px; background: #0E1726; color: #FFFFFF">
+<svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M8 21h8M12 18v3"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 8px"><p style="font-family: 'Space Grotesk', sans-serif; font-size: 48px; font-weight: 600">Sitios web</p><p style="font-size: 32px; color: #C9D1DC">Tu negocio visible y confiable</p></div>
+</div>
+<div style="display: flex; align-items: center; gap: 36px; padding: 44px; border-radius: 32px; background: {{accent}}">
+<svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#0E1726" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+<div style="display: flex; flex-direction: column; gap: 8px"><p style="font-family: 'Space Grotesk', sans-serif; font-size: 48px; font-weight: 600">Sistemas a medida</p><p style="font-size: 32px">Inventario, ventas y cobranzas</p></div>
+</div>
+<div style="display: flex; align-items: center; gap: 36px; padding: 44px; border-radius: 32px; background: #2F54EB; color: #FFFFFF">
+<svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6M8 13h8M8 17h5"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 8px"><p style="font-family: 'Space Grotesk', sans-serif; font-size: 48px; font-weight: 600">Facturación electrónica</p><p style="font-size: 32px">Integrada a tu sistema</p></div>
+</div>
+</div>
+<p style="font-size: 32px; font-weight: 500; color: #4A5668">Escribinos · @nuvikpy</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#C8F031","options":["#C8F031","#2F54EB","#FF7A45","#13C2C2"]},"$preview":{"width":1080,"height":1920}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#C8F031' };
+}
+}
+</script>
+</body>
+</html>

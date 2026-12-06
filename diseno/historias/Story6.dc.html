@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Historia 6 · Contacto</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+p,h1{margin:0}
+</style>
+</helmet>
+<div style="width: 1080px; height: 1920px; box-sizing: border-box; padding: 260px 96px 360px; background: #0E1726; font-family: Inter, system-ui, sans-serif; color: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 44px">
+<svg width="120" height="120" viewBox="0 0 64 64" role="img" aria-label="Logo de Nuvik"><rect x="12" y="14" width="10" height="36" rx="2" fill="#FFFFFF"></rect><polygon points="14,14 22,14 50,50 42,50" fill="#FFFFFF"></polygon><rect x="42" y="28" width="10" height="22" rx="2" fill="#FFFFFF"></rect><rect x="42" y="14" width="10" height="10" rx="2" fill="{{accent}}"></rect></svg>
+<h1 style="font-family: 'Space Grotesk', sans-serif; font-size: 150px; font-weight: 600; letter-spacing: -0.045em; line-height: 0.98">¿Tu negocio necesita orden?</h1>
+<p style="font-size: 44px; line-height: 1.4; color: #C9D1DC">Tocá el enlace y contanos qué te frena. Te asesoramos sin compromiso.</p>
+</div>
+<div style="display: flex; align-items: center; gap: 28px; align-self: flex-start; padding: 34px 48px; border-radius: 28px; background: {{accent}}; color: #0E1726">
+<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#0E1726" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 6px"><p style="font-size: 42px; font-weight: 600">WhatsApp</p><p style="font-size: 36px; font-weight: 500">(0987) 680 450</p></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#C8F031","options":["#C8F031","#2F54EB","#FF7A45","#13C2C2"]},"$preview":{"width":1080,"height":1920}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#C8F031' };
+}
+}
+</script>
+</body>
+</html>
