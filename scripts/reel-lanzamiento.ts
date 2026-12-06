@@ -1,6 +1,9 @@
-// Reel de lanzamiento animado (1080x1920, sin audio: la música se agrega en Instagram).
-// Uso: node scripts/reel-lanzamiento.ts   → reels/reel-lanzamiento.mp4 y reels/reel-lanzamiento-portada.jpg
-// Requiere Google Chrome y ffmpeg.
+// Reel de lanzamiento animado (1080x1920) con locución y música de fondo.
+// Uso: node scripts/reel-lanzamiento.ts
+//   → reels/reel-lanzamiento.mp4            voz + música suave
+//   → reels/reel-lanzamiento-solo-voz.mp4   solo voz (para sumar música desde Instagram)
+//   → reels/reel-lanzamiento-portada.jpg
+// Requiere Google Chrome, ffmpeg y el comando `say` de macOS (voz "Diego (Enhanced)").
 import { writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
@@ -32,48 +35,79 @@ const tag = (text: string, color: string) =>
 const chip = (text: string, bg: string, fg: string) =>
   `<div style="align-self:flex-start;padding:24px 40px;border-radius:999px;background:${bg};color:${fg};font-size:52px;font-weight:600">${text}</div>`;
 
-// [nombre, html, segundos en pantalla]
-const scenes: [string, string, number][] = [
-  ['01', scene(INK, '#FFFFFF', `${tag('Pregunta honesta', LIME)}${h('¿Todavía manejás tu negocio con planillas?', 132)}`), 2.4],
-  ['02', scene(FOG, INK, `${h('Stock en un Excel.', 120)}`, 'flex-start'), 1.4],
-  ['03', scene(FOG, INK, `${h('Stock en un Excel.', 120)}${h('Cobros en un cuaderno.', 120)}`, 'flex-start'), 1.4],
-  ['04', scene(FOG, INK, `${h('Stock en un Excel.', 120)}${h('Cobros en un cuaderno.', 120)}${h('Facturas en otro lado.', 120)}`, 'flex-start'), 1.8],
-  ['05', scene(LIME, INK, `${h('¿Y si todo estuviera en un solo lugar?', 136)}`), 2.4],
-  ['06', scene(INK, '#FFFFFF', `${logo(220, '#FFFFFF')}${h('Hoy nace Nuvik.', 168)}`), 2.6],
-  ['07', scene(INK, '#FFFFFF', `${logo(120, '#FFFFFF')}${h('Sistemas a medida para comercios y distribuidoras.', 104)}${chip('Escribinos · @nuvikpy', LIME, INK)}`), 3.2],
+// [nombre, html, segundos mínimos en pantalla, locución]
+const scenes: [string, string, number, string][] = [
+  ['01', scene(INK, '#FFFFFF', `${tag('Pregunta honesta', LIME)}${h('¿Todavía manejás tu negocio con planillas?', 132)}`), 2.4, '¿Todavía manejás tu negocio con planillas?'],
+  ['02', scene(FOG, INK, `${h('Stock en un Excel.', 120)}`, 'flex-start'), 1.4, 'El stock, en un Excel.'],
+  ['03', scene(FOG, INK, `${h('Stock en un Excel.', 120)}${h('Cobros en un cuaderno.', 120)}`, 'flex-start'), 1.4, 'Los cobros, en un cuaderno.'],
+  ['04', scene(FOG, INK, `${h('Stock en un Excel.', 120)}${h('Cobros en un cuaderno.', 120)}${h('Facturas en otro lado.', 120)}`, 'flex-start'), 1.8, 'Y las facturas, en otro lado.'],
+  ['05', scene(LIME, INK, `${h('¿Y si todo estuviera en un solo lugar?', 136)}`), 2.4, '¿Y si todo estuviera en un solo lugar?'],
+  ['06', scene(INK, '#FFFFFF', `${logo(220, '#FFFFFF')}${h('Hoy nace Nuvik.', 168)}`), 2.6, 'Hoy nace Nuvik.'],
+  ['07', scene(INK, '#FFFFFF', `${logo(120, '#FFFFFF')}${h('Sistemas a medida para comercios y distribuidoras.', 104)}${chip('Escribinos · @nuvikpy', LIME, INK)}`), 3.2, 'Sistemas a medida para comercios y distribuidoras. Escribinos.'],
 ];
 
-for (const [name, html] of scenes) {
+const VOZ = process.env.REEL_VOZ ?? 'Diego (Enhanced)';
+const duracion = (f: string) =>
+  Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString());
+
+const dur: number[] = [];
+scenes.forEach(([name, html, min, texto]) => {
   const file = join(work, `${name}.html`);
   writeFileSync(file, html);
   execFileSync(CHROME, ['--headless=new', '--hide-scrollbars', '--force-device-scale-factor=1',
     '--window-size=1080,1920', '--virtual-time-budget=5000', `--screenshot=${join(work, `${name}.png`)}`, `file://${file}`],
     { stdio: 'ignore' });
-  console.log(`✔ escena ${name}`);
-}
+  const voz = join(work, `${name}.aiff`);
+  execFileSync('say', ['-v', VOZ, '-r', '185', '-o', voz, texto]);
+  dur.push(Math.max(min, duracion(voz) + 0.55)); // la escena dura al menos lo que dura la frase
+  console.log(`✔ escena ${name} (${dur.at(-1)!.toFixed(1)} s)`);
+});
 
-// Transiciones: entre 02→03→04 un fundido hace aparecer cada línea nueva;
-// el resto, deslizamientos cortos.
+// ── Video: transiciones entre escenas ────────────────────────────────────
 const T = 0.35;
 const trans = ['fade', 'fade', 'fade', 'slideleft', 'fade', 'slideup'];
-const inputs = scenes.flatMap(([n, , d], i) =>
-  ['-loop', '1', '-t', String(d + (i < scenes.length - 1 ? T : 0)), '-framerate', '30', '-i', join(work, `${n}.png`)]);
+const inputs = scenes.flatMap(([n], i) =>
+  ['-loop', '1', '-t', String(dur[i] + (i < scenes.length - 1 ? T : 0)), '-framerate', '30', '-i', join(work, `${n}.png`)]);
 let filter = '';
 let last = '[0:v]';
 let offset = 0;
-scenes.slice(0, -1).forEach(([, , d], i) => {
+const inicio = [0];
+dur.slice(0, -1).forEach((d, i) => {
   offset += d;
+  inicio.push(offset); // cada escena (y su frase) arranca cuando empieza su transición
   const out = `[v${i + 1}]`;
-  const t = trans[i];
-  // Cada escena dura d + T; la transición i arranca en la suma de las duraciones previas.
-  filter += `${last}[${i + 1}:v]xfade=transition=${t}:duration=${T}:offset=${offset.toFixed(2)}${out};`;
+  filter += `${last}[${i + 1}:v]xfade=transition=${trans[i]}:duration=${T}:offset=${offset.toFixed(2)}${out};`;
   last = out;
 });
-filter += `${last}format=yuv420p[out]`;
+const total = offset + dur.at(-1)!;
+filter += `${last}format=yuv420p,split[vout1][vout2];`;
 
-const mp4 = join(outDir, 'reel-lanzamiento.mp4');
-execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...inputs, '-filter_complex', filter, '-map', '[out]',
-  '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-r', '30', '-movflags', '+faststart', mp4], { stdio: 'inherit' });
+// ── Audio: cada frase en su escena, más una base musical suave ───────────
+const n = scenes.length;
+const vozInputs = scenes.flatMap(([name]) => ['-i', join(work, `${name}.aiff`)]);
+filter += scenes.map((_, i) => {
+  const ms = Math.round((inicio[i] + (i ? 0.25 : 0.15)) * 1000);
+  return `[${n + i}:a]aresample=48000,adelay=${ms}|${ms},apad[a${i}];`;
+}).join('');
+filter += `${scenes.map((_, i) => `[a${i}]`).join('')}amix=inputs=${n}:normalize=0,atrim=0:${total.toFixed(2)},volume=1.6[voz];`;
+
+// Base musical generada (sin derechos de autor): acorde La menor 7 → Fa maj7 con pulso suave.
+const nota = (f: number, v: number) => `sine=f=${f}:d=${total.toFixed(2)}:r=48000,volume=${v}`;
+const acordes = [[220, 261.63, 329.63, 392], [174.61, 220, 261.63, 329.63]];
+const mitad = (total / 2).toFixed(2);
+filter += acordes.map((notas, k) =>
+  notas.map((f, j) => `${nota(f, 0.05)}[m${k}${j}];`).join('') +
+  `${notas.map((_, j) => `[m${k}${j}]`).join('')}amix=inputs=${notas.length}:normalize=0,` +
+  (k === 0 ? `atrim=0:${mitad}` : `atrim=0:${mitad},adelay=${Math.round(Number(mitad) * 1000)}|${Math.round(Number(mitad) * 1000)}`) +
+  `,apad[c${k}];`).join('');
+filter += `[c0][c1]amix=inputs=2:normalize=0,atrim=0:${total.toFixed(2)},tremolo=f=2:d=0.35,lowpass=f=1800,` +
+  `afade=t=in:d=0.8,afade=t=out:st=${(total - 1.2).toFixed(2)}:d=1.2,volume=0.55[musica];`;
+filter += `[voz]asplit[voz1][voz2];[voz1][musica]amix=inputs=2:normalize=0,alimiter=limit=0.9[mix]`;
+
+const comun = ['-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-r', '30', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart'];
+execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...inputs, ...vozInputs, '-filter_complex', filter,
+  '-map', '[vout1]', '-map', '[mix]', ...comun, join(outDir, 'reel-lanzamiento.mp4'),
+  '-map', '[vout2]', '-map', '[voz2]', ...comun, join(outDir, 'reel-lanzamiento-solo-voz.mp4')], { stdio: 'inherit' });
 execFileSync('sips', ['-s', 'format', 'jpeg', join(work, '06.png'), '--out', join(outDir, 'reel-lanzamiento-portada.jpg')], { stdio: 'ignore' });
-console.log(`✔ reels/reel-lanzamiento.mp4`);
+console.log(`✔ reels/reel-lanzamiento.mp4 y reels/reel-lanzamiento-solo-voz.mp4 (${total.toFixed(1)} s)`);
 rmSync(work, { recursive: true, force: true });
