@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Historia 7 · Encuesta inventario</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+p,h1{margin:0}
+</style>
+</helmet>
+<div style="width: 1080px; height: 1920px; box-sizing: border-box; padding: 260px 96px 360px; background: #F5F7FA; font-family: Inter, system-ui, sans-serif; color: #0E1726; display: flex; flex-direction: column; justify-content: space-between">
+
+<div style="display: flex; flex-direction: column; gap: 44px">
+<div style="display: flex; align-items: center; gap: 18px"><div style="width: 34px; height: 34px; border-radius: 8px; background: {{accent}}"></div><p style="font-size: 34px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: #4A5668">Encuesta rápida</p></div>
+<h1 style="font-family: 'Space Grotesk', sans-serif; font-size: 150px; font-weight: 600; letter-spacing: -0.045em; line-height: 0.98">¿Hacés inventario de fin de año?</h1>
+<p style="font-size: 42px; line-height: 1.4; color: #3D4A5C">Votá abajo. Mañana te pasamos un checklist.</p>
+</div>
+<p style="font-size: 32px; font-weight: 500; color: #4A5668">@nuvikpy</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#C8F031","options":["#C8F031","#2F54EB","#FF7A45","#13C2C2"]},"$preview":{"width":1080,"height":1920}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#C8F031' };
+}
+}
+</script>
+</body>
+</html>

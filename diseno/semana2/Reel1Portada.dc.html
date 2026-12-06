@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reel 1 · Portada</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+p,h1{margin:0}
+</style>
+</helmet>
+<div style="width: 1080px; height: 1920px; box-sizing: border-box; padding: 260px 96px 360px; background: #0E1726; font-family: Inter, system-ui, sans-serif; color: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between">
+
+<p style="font-size: 34px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: {{accent}}">Reel</p>
+<div style="display: flex; flex-direction: column; gap: 40px">
+<p style="font-family: 'Space Grotesk', sans-serif; font-size: 260px; font-weight: 700; letter-spacing: -0.06em; line-height: 0.8; color: {{accent}}">3</p>
+<h1 style="font-family: 'Space Grotesk', sans-serif; font-size: 128px; font-weight: 600; letter-spacing: -0.045em; line-height: 1">errores que te hacen perder plata en tu comercio</h1>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center"><svg width="88" height="88" viewBox="0 0 64 64" role="img" aria-label="Logo de Nuvik"><rect x="12" y="14" width="10" height="36" rx="2" fill="#FFFFFF"></rect><polygon points="14,14 22,14 50,50 42,50" fill="#FFFFFF"></polygon><rect x="42" y="28" width="10" height="22" rx="2" fill="#FFFFFF"></rect><rect x="42" y="14" width="10" height="10" rx="2" fill="{{accent}}"></rect></svg><p style="font-size: 32px; font-weight: 500">@nuvikpy</p></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#C8F031","options":["#C8F031","#2F54EB","#FF7A45","#13C2C2"]},"$preview":{"width":1080,"height":1920}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#C8F031' };
+}
+}
+</script>
+</body>
+</html>
