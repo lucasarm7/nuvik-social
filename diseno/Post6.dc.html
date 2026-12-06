@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Post 6 · Contacto</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+p,h1{margin:0}
+</style>
+</helmet>
+<div style="width: 1080px; height: 1080px; box-sizing: border-box; padding: 96px; background: #0E1726; font-family: Inter, system-ui, sans-serif; color: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between">
+<svg width="80" height="80" viewBox="0 0 64 64" role="img" aria-label="Logo de Nuvik"><rect x="12" y="14" width="10" height="36" rx="2" fill="#FFFFFF"></rect><polygon points="14,14 22,14 50,50 42,50" fill="#FFFFFF"></polygon><rect x="42" y="28" width="10" height="22" rx="2" fill="#FFFFFF"></rect><rect x="42" y="14" width="10" height="10" rx="2" fill="{{accent}}"></rect></svg>
+<div style="display: flex; flex-direction: column; gap: 36px">
+<h1 style="font-family: 'Space Grotesk', sans-serif; font-size: 120px; font-weight: 600; letter-spacing: -0.04em; line-height: 1">¿Tu negocio necesita orden?</h1>
+<p style="font-size: 38px; line-height: 1.45; color: #C9D1DC; max-width: 800px">Contanos qué te frena hoy. Te asesoramos sin compromiso.</p>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 32px">
+<div style="display: flex; align-items: center; gap: 22px; padding: 28px 40px; border-radius: 20px; background: {{accent}}; color: #0E1726">
+<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#0E1726" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 4px"><p style="font-size: 34px; font-weight: 600">Escribinos por WhatsApp</p><p style="font-size: 28px; font-weight: 500">(0976) 565 989</p></div>
+</div>
+<p style="font-size: 28px; font-weight: 500">@nuvikpy</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#C8F031","options":["#C8F031","#2F54EB","#FF7A45","#13C2C2"]},"$preview":{"width":1080,"height":1080}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#C8F031' };
+}
+}
+</script>
+</body>
+</html>

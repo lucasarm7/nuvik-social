@@ -1,0 +1,16 @@
+{
+  "name": "nuvik-social",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Publicación automática de los posts de Instagram de Nuvik",
+  "type": "module",
+  "engines": { "node": ">=23.6" },
+  "scripts": {
+    "render": "node scripts/render.ts",
+    "estado": "node --env-file-if-exists=.env src/cli.ts estado",
+    "verificar": "node --env-file-if-exists=.env src/cli.ts verificar",
+    "simular": "node --env-file-if-exists=.env src/cli.ts publicar --pendientes --simular",
+    "publicar": "node --env-file-if-exists=.env src/cli.ts publicar --pendientes --confirmar",
+    "renovar-token": "node --env-file-if-exists=.env src/cli.ts renovar-token"
+  }
+}

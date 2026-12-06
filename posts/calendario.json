@@ -1,0 +1,38 @@
+[
+  {
+    "id": "post1",
+    "fecha": "2026-12-08T10:00:00-03:00",
+    "imagen": "posts/img/post1.jpg",
+    "texto": "Hola, somos Nuvik 👋\n\nDesarrollamos sistemas y sitios web a medida para comercios y distribuidoras de Paraguay.\n\nNuestra idea es simple: que tu negocio funcione ordenado, con la información clara y en tiempo real, para que dediques tu tiempo a vender y no a pelear con planillas.\n\nSeguinos para ideas, casos reales y consejos para ordenar tu negocio.\n\n#Nuvik #SoftwarePY #Paraguay #Pymes #Emprendedores"
+  },
+  {
+    "id": "post2",
+    "fecha": "2026-12-08T10:05:00-03:00",
+    "imagen": "posts/img/post2.jpg",
+    "texto": "¿Qué hacemos en Nuvik?\n\n▪️ Sistemas de inventario y ventas: sabé qué tenés, qué vendiste y qué tenés que reponer.\n▪️ Facturación electrónica integrada: facturás desde tu propio sistema y el stock se actualiza solo.\n▪️ Sitios web profesionales: tu negocio visible y confiable en internet.\n\nTodo a medida de cómo trabaja tu empresa, no al revés.\n\n👉 Escribinos y te contamos cómo podemos ayudarte.\n\n#SistemasAMedida #Inventario #FacturaciónElectrónica #Paraguay #Distribuidoras"
+  },
+  {
+    "id": "post3",
+    "fecha": "2026-12-08T10:10:00-03:00",
+    "imagen": "posts/img/post3.jpg",
+    "texto": "Pregunta honesta: ¿todavía controlás tu stock en Excel? 🤔\n\nNo está mal: casi todos los negocios empiezan así. Pero llega un punto en que:\n— los números no cierran a fin de mes,\n— no sabés qué producto se está por acabar,\n— y perdés horas cruzando planillas.\n\nSi te pasa alguna de estas, no es tu culpa: es la herramienta.\n\nContanos en comentarios: ¿cómo controlás tu stock hoy? 👇\n\n#Stock #Inventario #Pymes #Comercio #Paraguay"
+  },
+  {
+    "id": "post4",
+    "fecha": "2026-12-10T18:00:00-03:00",
+    "imagen": "posts/img/post4.jpg",
+    "texto": "Menos planillas. Más ventas.\n\nUn buen sistema te da tres respuestas en segundos:\n✅ ¿Qué tengo?\n✅ ¿Qué vendí?\n✅ ¿Quién me debe?\n\nCon esa información tomás mejores decisiones: comprás lo que se vende, cobrás a tiempo y dejás de perder plata sin darte cuenta.\n\n#GestiónEmpresarial #Ventas #CuentasACobrar #Pymes #Paraguay"
+  },
+  {
+    "id": "post5",
+    "fecha": "2026-12-12T18:00:00-03:00",
+    "imagen": "posts/img/post5.jpg",
+    "texto": "Tu factura, tu stock y tus cobros, conectados 🔗\n\nLa facturación electrónica ya es parte del día a día de cada vez más empresas en Paraguay. La pregunta es: ¿la vas a hacer en un sistema aparte, o integrada con todo tu negocio?\n\nEn Nuvik la integramos a tu sistema:\n🧾 Emitís la factura electrónica\n📦 El stock se descuenta solo\n💰 La cuenta del cliente queda registrada\n\nUna sola carga, cero errores de transcripción.\n\n#FacturaciónElectrónica #SIFEN #DNIT #Paraguay #Pymes"
+  },
+  {
+    "id": "post6",
+    "fecha": "2026-12-15T18:00:00-03:00",
+    "imagen": "posts/img/post6.jpg",
+    "texto": "¿Tu negocio necesita orden?\n\nContanos qué te frena hoy: el stock, las cobranzas, la facturación o todo junto. Te escuchamos y te asesoramos sin compromiso.\n\n📲 WhatsApp: (0976) 565 989\n💬 O mandanos un mensaje por acá.\n\n#Nuvik #SoftwarePY #Paraguay #Emprendedores #Pymes"
+  }
+]

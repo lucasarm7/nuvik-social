@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Post 1 · Presentación</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+p,h1{margin:0}
+</style>
+</helmet>
+<div style="width: 1080px; height: 1080px; box-sizing: border-box; padding: 96px; background: #0E1726; font-family: Inter, system-ui, sans-serif; color: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 18px">
+<svg width="96" height="96" viewBox="0 0 64 64" role="img" aria-label="Logo de Nuvik"><rect x="12" y="14" width="10" height="36" rx="2" fill="#FFFFFF"></rect><polygon points="14,14 22,14 50,50 42,50" fill="#FFFFFF"></polygon><rect x="42" y="28" width="10" height="22" rx="2" fill="#FFFFFF"></rect><rect x="42" y="14" width="10" height="10" rx="2" fill="{{accent}}"></rect></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 64px; letter-spacing: -0.04em">nuvik</span>
+</div>
+<h1 style="font-family: 'Space Grotesk', sans-serif; font-size: 136px; font-weight: 600; letter-spacing: -0.04em; line-height: 0.98">Hola, somos Nuvik.</h1>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 48px">
+<p style="font-size: 36px; line-height: 1.4; color: #C9D1DC; max-width: 640px">Software a medida para comercios y distribuidoras de Paraguay.</p>
+<div style="display: flex; align-items: center; gap: 14px"><div style="width: 28px; height: 28px; border-radius: 6px; background: {{accent}}"></div><p style="font-size: 28px; font-weight: 500">@nuvikpy</p></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#C8F031","options":["#C8F031","#2F54EB","#FF7A45","#13C2C2"]},"$preview":{"width":1080,"height":1080}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent ?? '#C8F031' };
+}
+}
+</script>
+</body>
+</html>
