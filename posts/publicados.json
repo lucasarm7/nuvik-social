@@ -1,1 +1,32 @@
-{}
+{
+  "post1": {
+    "mediaId": "manual",
+    "publicadoEl": "2026-12-06T19:00:00-03:00",
+    "permalink": null
+  },
+  "post2": {
+    "mediaId": "manual",
+    "publicadoEl": "2026-12-06T19:05:00-03:00",
+    "permalink": null
+  },
+  "post3": {
+    "mediaId": "manual",
+    "publicadoEl": "2026-12-06T19:10:00-03:00",
+    "permalink": null
+  },
+  "post4": {
+    "mediaId": "manual",
+    "publicadoEl": "2026-12-08T18:00:00-03:00",
+    "permalink": null
+  },
+  "post5": {
+    "mediaId": "manual",
+    "publicadoEl": "2026-12-10T18:00:00-03:00",
+    "permalink": null
+  },
+  "post6": {
+    "mediaId": "manual",
+    "publicadoEl": "2026-12-12T18:00:00-03:00",
+    "permalink": null
+  }
+}
