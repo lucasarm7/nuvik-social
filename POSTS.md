@@ -100,7 +100,7 @@ Una sola carga, cero errores de transcripción.
 
 Contanos qué te frena hoy: el stock, las cobranzas, la facturación o todo junto. Te escuchamos y te asesoramos sin compromiso.
 
-📲 WhatsApp: (0976) 565 989
+📲 WhatsApp: (0987) 680 450
 💬 O mandanos un mensaje por acá.
 
 #Nuvik #SoftwarePY #Paraguay #Emprendedores #Pymes
